@@ -28,3 +28,4 @@ gradlew         text    eol=lf
 *.png           binary
 *.so            binary
 *.war           binary
+*.ogg filter=lfs diff=lfs merge=lfs -text
