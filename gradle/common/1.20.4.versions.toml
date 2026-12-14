@@ -1,0 +1,7 @@
+[versions]
+minecraft = "1.20.4"
+
+# Resolved from the sibling ../polycompose build (publishToMavenLocal) — see PORTING.md.
+polycompose = "3.1.7"
+
+[libraries]

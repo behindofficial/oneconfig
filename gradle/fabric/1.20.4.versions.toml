@@ -1,0 +1,23 @@
+[versions]
+# Fabric Loader 0.16.x is the last line that runs on Java 17 (1.20.4's JVM).
+# The shared catalog pins 0.19.5 for the newer nodes.
+loader = "0.16.10"
+
+# Matches the Kotlin 2.5.0 compile toolchain (same pin as the other nodes).
+# FLK 1.14.4's own minecraft range must include 1.20.4 at launch; if it doesn't,
+# fall back to the newest FLK that declares 1.20.4 and downgrade the compile
+# Kotlin in both projects to match its bundled stdlib (see PORTING.md).
+fabric-language-kotlin = "1.14.4+kotlin.2.5.0"
+
+modmenu = "9.0.0"
+yacl = "3.4.2+1.20.4-fabric"
+
+[libraries]
+fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "loader" }
+fabric-language-kotlin = { module = "net.fabricmc:fabric-language-kotlin", version.ref = "fabric-language-kotlin" }
+
+modmenu = { module = "com.terraformersmc:modmenu", version.ref = "modmenu" }
+yacl = { module = "dev.isxander:yet-another-config-lib", version.ref = "yacl" }
+
+[bundles]
+compat = ["modmenu", "yacl"]
