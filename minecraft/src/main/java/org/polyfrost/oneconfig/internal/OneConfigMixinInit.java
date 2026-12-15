@@ -192,6 +192,10 @@ public class OneConfigMixinInit implements IMixinConfigPlugin {
         mixins.add("render.HudSampleAccessor");
         mixins.add("render.BossHealthOverlayAccessor");
         //?}
+        //? if > 1.8.9 && < 1.21.4
+        mixins.add("render.MinecraftTimerAccessor");
+        //? if > 1.8.9 && < 1.21.4
+        mixins.add("render.TimerPartialTickAccessor");
         //? if > 1.8.9 && < 1.21.8
         //mixins.add("render.Mixin_VanillaHudFootprintImmediate");
         //? if = 1.8.9 {

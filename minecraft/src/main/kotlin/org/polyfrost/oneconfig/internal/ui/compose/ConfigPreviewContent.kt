@@ -52,6 +52,11 @@ import net.minecraft.client.renderer.state.gui.GuiRenderState
 //? if >= 1.21.8 && < 26.2
 //import net.minecraft.client.renderer.fog.FogRenderer
 
+//? if > 1.8.9 && < 1.21.4 {
+import org.polyfrost.oneconfig.internal.mixin.render.MinecraftTimerAccessor
+import org.polyfrost.oneconfig.internal.mixin.render.TimerPartialTickAccessor
+//?}
+
 internal object ConfigPreviewContent {
     private val LOGGER = LogManager.getLogger("OneConfig/UI")
 
@@ -246,8 +251,11 @@ internal object ConfigPreviewContent {
     private fun partialTick(): Float {
         //? if >= 1.21.4 {
         return Minecraft.getInstance().deltaTracker.getGameTimeDeltaPartialTick(false)
-        //?} elif > 1.8.9 {
+        //?} elif >= 1.21.1 {
         /*return Minecraft.getInstance().timer.getGameTimeDeltaPartialTick(false)
+        *///?} elif > 1.8.9 {
+        /*val timer = (Minecraft.getInstance() as MinecraftTimerAccessor).`oneconfig$timer`()
+        return (timer as TimerPartialTickAccessor).`oneconfig$partialTick`()
         *///?} else
         //return screenPartialTick
     }

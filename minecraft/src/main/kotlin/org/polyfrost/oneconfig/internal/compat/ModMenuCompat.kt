@@ -22,6 +22,25 @@ import org.polyfrost.oneconfig.internal.ui.shell.ShellController
 object ModMenuCompat {
     val mods: MutableList<Mod> = mutableListOf()
 
+    // ModMenu.hasConfigScreen only exists in newer Mod Menu releases (MC 1.21.2+);
+    // on 1.20.4's Mod Menu 9.x reach the equivalent factory lookup reflectively
+    private fun hasConfigScreen(id: String): Boolean {
+        //? if >= 1.21.2 {
+        return ModMenu.hasConfigScreen(id)
+        //?} else {
+        /*return runCatching {
+            val clazz = ModMenu::class.java
+            try {
+                clazz.getMethod("hasConfigScreen", String::class.java).invoke(null, id) as Boolean
+            } catch (e: NoSuchMethodException) {
+                val factory = clazz.getDeclaredMethod("getConfigScreenFactory", String::class.java)
+                factory.isAccessible = true
+                factory.invoke(null, id) != null
+            }
+        }.getOrDefault(false)
+        *///?}
+    }
+
     fun preLoad() = CompatLoader.requireTranslations(-1000, true) {
         ModMenu.ROOT_MODS.forEach { (_, mod) ->
             if (mod.id == ModMenuEntrypoint.MOD_ID) return@forEach
@@ -29,7 +48,7 @@ object ModMenuCompat {
             // it builds widgets that bake font glyphs and preLoad runs off-frame during
             // ResourceFinishedLoading where that corrupts the vanilla font atlas
             // hasConfigScreen only looks up the factory so the screen is built later in a render frame
-            if (runCatching { ModMenu.hasConfigScreen(mod.id) }.getOrDefault(false)) {
+            if (hasConfigScreen(mod.id)) {
                 mods.add(mod)
             }
         }
@@ -54,7 +73,7 @@ object ModMenuCompat {
         val started = ModMenu.ROOT_MODS.values.filter { mod ->
             // without OneConfig itself, which preLoad leaves out too
             mod.id in ids && mod.id != ModMenuEntrypoint.MOD_ID && mods.none { it.id == mod.id } &&
-                runCatching { ModMenu.hasConfigScreen(mod.id) }.getOrDefault(false)
+                hasConfigScreen(mod.id)
         }
         mods.addAll(started)
         addCards(started)

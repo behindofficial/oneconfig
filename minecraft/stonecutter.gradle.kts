@@ -87,6 +87,12 @@ stonecutter {
                 )
             }
 
+            // fromNamespaceAndPath only exists from 1.21.2; older versions use the constructor
+            string(eval(current.version, "< 1.21.2", "> 1.8.9")) {
+                replace("Identifier.fromNamespaceAndPath(", "Identifier(")
+                replace("ResourceLocation.fromNamespaceAndPath(", "ResourceLocation(")
+            }
+
             string(eval(current.version, "< 1.21.2")) {
                 replace("Minecraft.getInstance().schedule(", "Minecraft.getInstance().tell(")
             }
