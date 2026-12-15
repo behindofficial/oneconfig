@@ -113,8 +113,8 @@ public final class OneConfigSoundPackSource implements RepositorySource {
             consumer.accept(pack);
         }
         //?} else {
-        /*PackLocationInfo/PackSelectionConfig were added in the 1.21 pack-repository rework;
-          on 1.20.4 this folder sound-pack source stays unloaded (built-in sounds unaffected).
+        /*// PackLocationInfo/PackSelectionConfig were added in the 1.21 pack-repository rework;
+          // on 1.20.4 this folder sound-pack source stays unloaded (built-in sounds unaffected).
         *///?}
     }
     //?} else {
