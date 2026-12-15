@@ -4,7 +4,11 @@ import androidx.compose.runtime.Composable
 import org.jetbrains.annotations.ApiStatus
 
 //? if > 1.8.9 {
+//? if >= 26.1 {
 import net.minecraft.client.gui.GuiGraphicsExtractor
+//?} else {
+/*import net.minecraft.client.gui.GuiGraphics as GuiGraphicsExtractor
+*///?}
 //?}
 
 @ApiStatus.Obsolete(since = "1.0.0")

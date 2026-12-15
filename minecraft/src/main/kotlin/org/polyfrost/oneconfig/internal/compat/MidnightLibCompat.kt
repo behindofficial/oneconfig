@@ -26,9 +26,11 @@ import org.polyfrost.oneconfig.internal.compat.CompatIds.idPart
 import org.polyfrost.oneconfig.internal.compat.CompatIds.uniqueId
 import org.polyfrost.oneconfig.internal.mixin.compat.midnightlib.SliderButtonAccessor
 
-//? if >= 1.20.1 {
+//? if >= 1.21.11 {
 import net.minecraft.resources.Identifier
-//?}
+//?} elif > 1.8.9 {
+/*import net.minecraft.resources.ResourceLocation as Identifier
+*///?}
 
 object MidnightLibCompat {
 
