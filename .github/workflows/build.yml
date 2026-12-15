@@ -60,6 +60,14 @@ jobs:
         working-directory: polycompose
         run: ./gradlew :1.20.4-fabric:publishToMavenLocal :core:publishToMavenLocal :compose-ui:publishToMavenLocal
 
+      # Stonecutter 0.10 does not rewrite the shared sources during a plain
+      # build: the committed sources are in the upstream active (26.x) state.
+      # Switch them to the 1.20.4 state first (same pattern as other
+      # Stonecutter projects' CI), then build the active node.
+      - name: Switch Stonecutter to 1.20.4-fabric
+        run: |
+          ./gradlew stonecutterSwitchTo1.20.4-fabric || ./gradlew :minecraft:stonecutterSwitchTo1.20.4-fabric
+
       - name: Build OneConfig for Minecraft 1.20.4 (Fabric)
         run: ./gradlew ":minecraft:1.20.4-fabric:build" --stacktrace
 

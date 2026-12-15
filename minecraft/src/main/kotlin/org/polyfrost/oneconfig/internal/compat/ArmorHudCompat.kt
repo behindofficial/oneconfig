@@ -9,11 +9,7 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.function.Consumer
 import net.minecraft.client.AttackIndicatorStatus
 import net.minecraft.client.Minecraft
-//? if >= 26.1 {
 import net.minecraft.client.gui.GuiGraphicsExtractor
-//?} else {
-/*import net.minecraft.client.gui.GuiGraphics as GuiGraphicsExtractor
-*///?}
 import net.minecraft.client.renderer.Rect2i
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.EquipmentSlot

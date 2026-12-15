@@ -13,11 +13,7 @@ import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
 import org.polyfrost.oneconfig.api.ui.v1.components.PlayerSkinLayers
 import org.polyfrost.oneconfig.api.ui.v1.components.PlayerSkinLayersResult
 import net.minecraft.client.Minecraft
-//? if >= 1.21.11 {
 import net.minecraft.resources.Identifier
-//?} else {
-/*import net.minecraft.resources.ResourceLocation as Identifier
-*///?}
 
 class OneConfigUIPlayerHeadBridgeImpl : OneConfigUIPlayerHeadBridge {
     private val wrapped = WeakHashMap<McSkinLayers, PlayerSkinLayers>()

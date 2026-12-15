@@ -81,11 +81,7 @@ class OneConfigUIBridgeImpl : OneConfigUIBridge {
         } catch (t: Throwable) {
             LOGGER.warn("Failed to arm the OneConfig screen input handlers", t)
         }
-        //? if >= 1.21.2 {
         Minecraft.getInstance().schedule(Runnable { finishSkippedStartup() })
-        //?} else {
-        /*Minecraft.getInstance().tell(Runnable { finishSkippedStartup() })
-        *///?}
     }
 
     private fun finishSkippedStartup() {

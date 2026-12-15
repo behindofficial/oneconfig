@@ -7,11 +7,7 @@ import org.apache.logging.log4j.LogManager
 import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
 
 //? if > 1.8.9 {
-//? if >= 26.1 {
 import net.minecraft.client.gui.GuiGraphicsExtractor
-//?} else {
-/*import net.minecraft.client.gui.GuiGraphics as GuiGraphicsExtractor
-*///?}
 //?}
 
 @ExperimentalOneConfigUiApi
