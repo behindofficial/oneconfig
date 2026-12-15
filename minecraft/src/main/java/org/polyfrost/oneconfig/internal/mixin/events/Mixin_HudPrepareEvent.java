@@ -44,8 +44,8 @@ public class Mixin_HudPrepareEvent {
     /*@Inject(method = "render", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gui/Gui;render(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/client/DeltaTracker;)V"))
     *///? } else {
-    /*@Inject(method = "render", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/Gui;render(Lnet/minecraft/client/gui/GuiGraphics;F)V", require = 0))
+    /*@Inject(method = "render", require = 0, at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/Gui;render(Lnet/minecraft/client/gui/GuiGraphics;F)V"))
     *///? }
     private void prepareHudCallback(CallbackInfo ci) {
         OneConfig.prepareHud();
@@ -79,9 +79,9 @@ public class Mixin_HudPrepareEvent {
         OneConfig.submitHudAfterVanilla(graphics);
     }
     *///? } else {
-    /*@Inject(method = "render", at = @At(value = "INVOKE",
+    /*@Inject(method = "render", require = 0, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gui/Gui;render(Lnet/minecraft/client/gui/GuiGraphics;F)V",
-            shift = At.Shift.AFTER, require = 0))
+            shift = At.Shift.AFTER))
     private void afterHudCallback(CallbackInfo ci, @Local GuiGraphics graphics) {
         VanillaHudSampler.sample(Minecraft.getInstance().gui);
         OneConfig.submitHudAfterVanilla(graphics);

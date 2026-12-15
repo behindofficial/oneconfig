@@ -37,16 +37,19 @@ import java.util.stream.Stream;
 import net.minecraft.server.packs.PackMetadataResources;
 //?}
 
-//? if > 1.8.9 {
+//? if >= 1.21.1 {
 import java.util.Optional;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackLocationInfo;
-import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackSelectionConfig;
+import net.minecraft.server.packs.repository.PackSource;
+//?}
+
+//? if > 1.8.9 {
+import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.PathPackResources;
 import net.minecraft.server.packs.repository.Pack;
-import net.minecraft.server.packs.repository.PackSource;
 //?}
 
 //? if = 1.8.9 {
@@ -69,6 +72,7 @@ public final class OneConfigSoundPackSource implements RepositorySource {
     //? if > 1.8.9 {
     @Override
     public void loadPacks(Consumer<Pack> consumer) {
+        //? if >= 1.21.1 {
         if (!Files.isRegularFile(PACK_ROOT.resolve("pack.mcmeta"))) return;
 
         PackLocationInfo location = new PackLocationInfo(
@@ -108,6 +112,10 @@ public final class OneConfigSoundPackSource implements RepositorySource {
         if (pack != null) {
             consumer.accept(pack);
         }
+        //?} else {
+        /*PackLocationInfo/PackSelectionConfig were added in the 1.21 pack-repository rework;
+          on 1.20.4 this folder sound-pack source stays unloaded (built-in sounds unaffected).
+        *///?}
     }
     //?} else {
     /*@Override

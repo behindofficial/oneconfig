@@ -183,6 +183,7 @@ public abstract class Mixin_VanillaHudElements {
         return oneconfig$attackIndicatorVanilla;
     }
 
+    //? if >= 26.1 {
     @ModifyArgs(method = CROSSHAIR, at = {
         @At(value = "INVOKE", target = BLIT_SPRITE, ordinal = 1),
         @At(value = "INVOKE", target = BLIT_SPRITE, ordinal = 2),
@@ -190,6 +191,17 @@ public abstract class Mixin_VanillaHudElements {
     private void oneconfig$moveAttackIndicator(Args args) {
         oneconfig$move(args, BLIT_X, BLIT_Y);
     }
+    //?} else {
+    /*@ModifyArgs(method = CROSSHAIR, at = @At(value = "INVOKE", target = BLIT_SPRITE, ordinal = 1))
+    private void oneconfig$moveAttackIndicator1(Args args) {
+        oneconfig$move(args, BLIT_X, BLIT_Y);
+    }
+
+    @ModifyArgs(method = CROSSHAIR, at = @At(value = "INVOKE", target = BLIT_SPRITE, ordinal = 2))
+    private void oneconfig$moveAttackIndicator2(Args args) {
+        oneconfig$move(args, BLIT_X, BLIT_Y);
+    }
+    *///?}
 
     @ModifyArgs(method = CROSSHAIR, at = @At(value = "INVOKE", target = BLIT_SPRITE_REGION))
     private void oneconfig$moveAttackIndicatorProgress(Args args) {

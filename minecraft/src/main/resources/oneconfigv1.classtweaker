@@ -62,7 +62,10 @@ accessible field net/minecraft/client/MouseHandler xpos D
 accessible field net/minecraft/client/MouseHandler ypos D
 #?}
 
-#? if >= 1.21.1 {
+#? if > 1.8.9 {
 accessible class net/minecraft/client/Options$FieldAccess
+#?}
+
+#? if >= 1.21.1 {
 accessible class net/minecraft/client/Options$OptionAccess
 #?}

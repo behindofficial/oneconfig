@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(Options.class)
 public class Mixin_SkipMalformedOptions {
+    //? if >= 1.21.1 {
     @WrapOperation(
         method = "processDumpedOptions",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Options$OptionAccess;process(Ljava/lang/String;Lnet/minecraft/client/OptionInstance;)V")
@@ -20,15 +21,25 @@ public class Mixin_SkipMalformedOptions {
     private <T> void oneconfig$skipMalformedDumped(Options.OptionAccess access, String name, OptionInstance<T> option, Operation<Void> original) {
         oneconfig$processSafely(access, name, option, original);
     }
+    //?}
 
     @WrapOperation(
         method = "processOptions",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Options$FieldAccess;process(Ljava/lang/String;Lnet/minecraft/client/OptionInstance;)V")
     )
     private <T> void oneconfig$skipMalformed(Options.FieldAccess access, String name, OptionInstance<T> option, Operation<Void> original) {
+        //? if >= 1.21.1 {
         oneconfig$processSafely(access, name, option, original);
+        //?} else {
+        /*try {
+            original.call(access, name, option);
+        } catch (JsonParseException e) {
+            LogManager.getLogger("OneConfig/Options").warn("Skipping malformed option '{}', keeping its current value: {}", name, e.getMessage());
+        }
+        *///?}
     }
 
+    //? if >= 1.21.1 {
     @Unique
     private static void oneconfig$processSafely(Options.OptionAccess access, String name, OptionInstance<?> option, Operation<Void> original) {
         try {
@@ -37,5 +48,6 @@ public class Mixin_SkipMalformedOptions {
             LogManager.getLogger("OneConfig/Options").warn("Skipping malformed option '{}', keeping its current value: {}", name, e.getMessage());
         }
     }
+    //?}
 }
 //?}
