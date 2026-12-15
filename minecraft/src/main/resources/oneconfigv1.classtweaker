@@ -36,11 +36,11 @@ classTweaker v1 official
 #accessible field net/minecraft/client/renderer/texture/SpriteContents animatedTexture Lnet/minecraft/client/renderer/texture/SpriteContents$AnimatedTexture;
 #?}
 
-#? if < 1.21.4 && > 1.8.9 {
+#? if >= 1.21.1 && < 1.21.4 {
 #accessible field net/minecraft/client/renderer/entity/ItemRenderer itemColors Lnet/minecraft/client/color/item/ItemColors;
 #?}
 
-#? if < 1.21.5 && > 1.8.9 {
+#? if >= 1.21.1 && < 1.21.5 {
 #accessible class com/mojang/blaze3d/platform/GlStateManager$BooleanState
 #accessible class com/mojang/blaze3d/platform/GlStateManager$BlendState
 #accessible class com/mojang/blaze3d/platform/GlStateManager$DepthState
