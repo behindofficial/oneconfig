@@ -19,20 +19,39 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out OneConfig
-        uses: actions/checkout@v4
+      # actions/checkout@v4 cannot fetch SHA-256 remotes (it inits a SHA-1 repo
+      # and fails with "couldn't find remote ref <sha256-hash>"), so check out
+      # manually with an explicit SHA-256 repository.
+      - name: Check out OneConfig (SHA-256 remote)
+        env:
+          REPO_URL: https://github.com/${{ github.repository }}.git
+          REF_TO_FETCH: ${{ github.ref }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "$REPO_URL"
+          git fetch --depth=1 origin "$REF_TO_FETCH"
+          git checkout FETCH_HEAD
+          git lfs pull
 
-      - name: Check out PolyCompose (sibling repo, same owner)
-        uses: actions/checkout@v4
-        with:
-          repository: ${{ github.repository_owner }}/polycompose
-          path: polycompose
+      - name: Check out PolyCompose (sibling repo, same owner, SHA-256 remote)
+        env:
+          REPO_URL: https://github.com/${{ github.repository_owner }}/polycompose.git
+        run: |
+          mkdir -p polycompose
+          cd polycompose
+          git init --object-format=sha256 .
+          git remote add origin "$REPO_URL"
+          git fetch --depth=1 origin main
+          git checkout FETCH_HEAD
+          git lfs pull
 
-      - name: Set up JDK 21 (Gradle daemon; mod targets Java 17)
+      # JDK 25 for the Gradle daemon (Loom 1.19 requires JVM 25+); the mod
+      # itself targets Java 17 via Gradle toolchains.
+      - name: Set up JDK 25 (Gradle daemon; mod targets Java 17)
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
