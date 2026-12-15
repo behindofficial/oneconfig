@@ -93,16 +93,20 @@ stonecutter {
                 replace("ResourceLocation.fromNamespaceAndPath(", "ResourceLocation(")
             }
 
-            // KeyBindsScreen/KeyBindsList moved to the controls package in 1.21.1;
-            // before that KeyBindsList is an inner class of KeyBindsScreen
+            // KeyBindsScreen sits directly in screens and KeyBindsList is its inner
+            // class before 1.21.1 (the options.controls packages came later)
             string(eval(current.version, "< 1.21.1", "> 1.8.9")) {
                 replace(
+                    "net.minecraft.client.gui.screens.options.controls.KeyBindsList\$KeyEntry",
+                    "net.minecraft.client.gui.screens.KeyBindsScreen\$KeyBindsList\$KeyBindsEntry"
+                )
+                replace(
                     "net.minecraft.client.gui.screens.options.controls.KeyBindsScreen",
-                    "net.minecraft.client.gui.screens.options.KeyBindsScreen"
+                    "net.minecraft.client.gui.screens.KeyBindsScreen"
                 )
                 replace(
                     "net.minecraft.client.gui.screens.options.controls.KeyBindsList",
-                    "net.minecraft.client.gui.screens.options.KeyBindsScreen\$KeyBindsList"
+                    "net.minecraft.client.gui.screens.KeyBindsScreen\$KeyBindsList"
                 )
             }
 
