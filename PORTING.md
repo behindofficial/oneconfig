@@ -50,11 +50,12 @@ downgrade the compile Kotlin in both projects to that FLK's bundled Kotlin versi
     `FabricClientAudiences` API the `<1.21.4` code paths use).
   - Hypixel mod-api *mod jar* bundling skipped for `<1.21.1` (no 1.20.4 build of it is
     published on the Modrinth maven); the `net.hypixel:mod-api` compile baseline remains.
-  - Java target **17** and mixin compatibility **JAVA_17** for this node only;
-    other nodes are unchanged (21 / 25).
-- `modules/root.gradle.kts`: module jars now compile to bytecode 17 with a 17 toolchain
-  so they load on 1.20.4's JVM. Bytecode 17 still runs on Java 21/25, so the other
-  nodes are unaffected. (Tests still run on 21.)
+  - Java target **21** for this node (initially 17, retargeted during the first CI
+    builds): `design-ui`/`design-tokens` 0.1.0 are Java 21 bytecode (class file
+    major 65) and are the only published versions, so a Java 17 target cannot link
+    them. 1.20.4 runs fine on a Java 21 JVM; other nodes are unchanged (21 / 25).
+- `modules/root.gradle.kts`: module jars compile to bytecode 21 with a 21 toolchain
+  for the same reason (they are consumed by the 1.20.4 node).
 
 ### Source: the one systematic break — `DeltaTracker`
 
@@ -107,3 +108,27 @@ Zoomify spyglass toggle.
    (Right Shift), HUD editor (vanilla element moving), keybinds page.
 5. Spot-check the `require = 0` spots listed above in the log; re-tighten them once the
    real 1.20.4 signatures are confirmed in-game.
+
+## CI build (verified)
+
+`.github/workflows/build.yml` builds this node on GitHub Actions (JDK 25 daemon;
+the node compiles with a Java 21 toolchain). Two non-obvious requirements:
+
+- **Stonecutter switch first.** Stonecutter 0.10 does not rewrite the shared
+  sources during a plain build, and the committed sources are in the upstream
+  (26.x) active state. CI runs `stonecutterSwitchTo1.20.4-fabric` before
+  `:minecraft:1.20.4-fabric:build` (same for the sibling-publish step in the
+  dependent repos' workflows).
+- **Tests skipped (`-x test`).** Upstream's Fabric Loader JUnit suite cannot
+  start on the Loader 0.16.10 test classpath (Loom filters sponge-mixin's
+  `IAdviceProvider` out of the test runtime). Compile and packaging are fully
+  validated; `runClient` remains the runtime smoke test.
+
+First-build fixes that landed after the source-only port: `Options$FieldAccess`
+widener ungated (private on 1.20.4; `OptionAccess` does not exist there),
+`fromNamespaceAndPath` → constructor replacement, ModMenu `hasConfigScreen`
+reflective shim for Mod Menu 9.x, Timer partial-tick accessors
+(`MinecraftTimerAccessor`/`TimerPartialTickAccessor`), KeyBinds classes mapped to
+`screens.controls`, `@ModifyArgs` split for Mixin 0.8.7's single-`@At`, and the
+folder sound-pack source (`OneConfigSoundPackSource`) disabled on 1.20.4 (its
+pack-repository APIs arrived in 1.21; built-in sounds are unaffected).
