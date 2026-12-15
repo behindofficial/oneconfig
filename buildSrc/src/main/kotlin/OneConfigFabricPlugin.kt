@@ -28,6 +28,9 @@ class OneConfigFabricPlugin : Plugin<Project> {
             "testImplementation"(libsCatalog.findLibrary("junit").get())
             "testRuntimeOnly"("org.junit.platform:junit-platform-launcher")
             "testRuntimeOnly"(versionedCatalog["fabric-loader-junit"])
+            // Loader 0.16.x's JUnit listener needs sponge-mixin on the test classpath
+            // (newer loaders bring a matching one themselves; newest wins on conflict)
+            "testRuntimeOnly"("net.fabricmc:sponge-mixin:0.15.4+mixin.0.8.7")
         }
 
         tasks.withType<Test>().configureEach {
