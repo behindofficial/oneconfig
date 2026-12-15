@@ -35,11 +35,11 @@ subprojects {
         }
     }
 
-    // Java 17 bytecode so the bundled module jars also load on 1.20.4 (Java 17);
-    // they still run unchanged on the Java 21/25 nodes
+    // Java 21 bytecode: design-ui/design-tokens (used by the ui modules) are Java 21
+    // bytecode, so even the 1.20.4 node must target 21 (runs on a Java 21 runtime)
     configure<JavaPluginExtension> {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
 
     configurations.configureEach {
@@ -168,7 +168,7 @@ subprojects {
         withSourcesJar()
 
         toolchain {
-            languageVersion.set(JavaLanguageVersion.of(17))
+            languageVersion.set(JavaLanguageVersion.of(21))
         }
     }
 

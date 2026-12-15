@@ -358,6 +358,8 @@ class OneConfigSetupPlugin : Plugin<Project> {
                             put("fabricloader", ">=${versionedCatalog.versions["loader"].requiredVersion}")
                             put("fabric-language-kotlin", ">=${versionedCatalog.versions["fabric-language-kotlin"].requiredVersion}")
                             put("polycompose", ">=$polyComposeVersion")
+                            // 1.20.4 node also needs Java 21: design-ui/design-tokens are Java 21 bytecode
+                            put("java", ">=" + if (isOrnithe || stonecutter.eval(stonecutter.current.version, ">= 26.1") || stonecutter.eval(stonecutter.current.version, "= 1.8.9")) 25 else 21)
                             if (isOrnithe) {
                                 put("pylon", ">=0.2.4")
                                 put("osl-core", ">=0.10.0")
@@ -382,10 +384,7 @@ class OneConfigSetupPlugin : Plugin<Project> {
                 expand(fabricProperties)
             }
 
-            // 1.20.4 runs on Java 17, everything else here is Java 21+ (26.x and 1.8.9 are Java 25)
             val mixinCompat = if (
-                !isOrnithe && stonecutter.eval(stonecutter.current.version, "< 1.21.1")
-            ) "JAVA_17" else if (
                 stonecutter.eval(stonecutter.current.version, ">= 26.1") ||
                 stonecutter.eval(stonecutter.current.version, "= 1.8.9")
             ) "JAVA_25" else "JAVA_21"
@@ -395,12 +394,10 @@ class OneConfigSetupPlugin : Plugin<Project> {
             }
         }
 
-        // 1.20.4 is the Java 17 node; 26.x and 1.8.9 target Java 25, the rest Java 21
-        val isJava17Node = !isOrnithe && stonecutter.eval(stonecutter.current.version, "< 1.21.1")
-        val minJavaVersion = if (isJava17Node) 17 else 21
-        val javaVersion = if (isJava17Node) {
-            17
-        } else if (
+        // 26.x and 1.8.9 target Java 25, the rest (incl. the 1.20.4 port) Java 21:
+        // design-ui/design-tokens are Java 21 bytecode, so 1.20.4 cannot target 17
+        val minJavaVersion = 21
+        val javaVersion = if (
             stonecutter.eval(stonecutter.current.version, ">= 26.1") ||
             stonecutter.eval(stonecutter.current.version, "= 1.8.9")
         ) {
